@@ -57,25 +57,6 @@ const BUILDS = [
     result: "A working proof of concept.",
     tags: ["Mutual funds", "Margin", "Options"]
   },
-  {
-    id: "radar", icon: "radar", color: "blue",
-    name: "Fintech PM Radar", meta: "My own build, free",
-    desc: "A self-updating board of early product roles at fintechs in India and remote, refreshed every 4 hours.",
-    problem: "Early-career product roles at fintechs are scattered across dozens of career sites.",
-    did: "Built a one-page site that reads company job feeds every 4 hours with GitHub Actions, keeps early product roles in India or remote, and flags what's new since your last visit.",
-    result: "Runs entirely on free GitHub Actions and GitHub Pages.",
-    tags: ["Python", "GitHub Actions", "Scraping"],
-    link: { href: "https://github.com/waghanshul/fintech-pm-radar", label: "View on GitHub" }
-  },
-  {
-    id: "circularradar", icon: "scroll-text", color: "pink",
-    name: "CircularRadar", meta: "My own build, in progress",
-    desc: "Collects new SEBI, NSE and BSE circulars in one place, so you don't have to watch three regulators' sites.",
-    problem: "Market participants have to watch three regulators' sites for new circulars.",
-    did: "Building a full-stack app that collects SEBI, NSE and BSE circulars in one place, using real data on free tiers.",
-    result: "In progress.",
-    tags: ["Regulation", "SEBI", "Full stack"]
-  }
 ];
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));

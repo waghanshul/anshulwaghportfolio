@@ -111,8 +111,8 @@ a { color: inherit; }
   clip-path: polygon(1.4% -40%, 98.6% -40%, 98.6% 70%, 50% 98.5%, 1.4% 70%);
 }
 .photo {
-  position: absolute; left: 50%; bottom: 0; translate: -50% 0;
-  width: 108%; height: auto; display: block;
+  position: absolute; left: 50%; top: -12%; translate: -50% 0;
+  width: 132%; height: auto; display: block;
 }
 
 /* Sections */
@@ -123,7 +123,7 @@ a { color: inherit; }
 .section h2 { font-size: clamp(2rem, 1.3rem + 2.2vw, 2.9rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.01em; }
 
 /* Cards */
-.cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
 .card {
   display: flex; flex-direction: column; text-align: left;
   background: var(--card); border: var(--border); border-radius: 16px; box-shadow: var(--shadow);
@@ -148,7 +148,7 @@ a { color: inherit; }
 .card:hover .card-link { color: var(--teal); gap: .6rem; }
 
 /* Experience */
-.jobs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+.jobs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
 .job { background: var(--card); border: var(--border); border-radius: 16px; box-shadow: var(--shadow); padding: 1.5rem 1.4rem; }
 .job-when { font: 700 .74rem/1.4 var(--head); letter-spacing: .08em; text-transform: uppercase; color: var(--faint); }
 .job h3 { font-size: 1.25rem; font-weight: 800; margin-top: .5rem; }
@@ -222,6 +222,7 @@ a { color: inherit; }
 .modal-tags { display: flex; flex-wrap: wrap; gap: .45rem; margin: 1.3rem 0 0; }
 .modal-tags span { font: 600 .76rem/1 var(--head); padding: .4rem .65rem; border: 1.5px solid var(--ink); border-radius: 999px; background: var(--page); }
 #modal-link { margin-top: 1.4rem; }
+#modal-link[hidden] { display: none; }
 
 /* Reveal on scroll */
 .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .5s ease, transform .5s ease; }
