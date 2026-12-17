@@ -39,7 +39,16 @@ const BUILDS = [
     tags: ["CleverTap", "Funnels", "Product analytics"]
   },
   {
-    id: "transactiq", icon: "arrow-left-right", color: "yellow",
+    id: "indus", icon: "languages", color: "yellow",
+    name: "Indus LLM", meta: "Tech Mahindra, 89% to 98% accuracy",
+    desc: "Improved the dialect translation logic of Indus, Tech Mahindra's Indic-language LLM.",
+    problem: "Indus needed more accurate translation across Indian-language dialects.",
+    did: "As an AI/ML developer intern, reworked the model's dialect translation logic.",
+    result: "Translation accuracy rose from 89% to 98%.",
+    tags: ["LLM", "NLP", "Indic languages"]
+  },
+  {
+    id: "transactiq", icon: "arrow-left-right", color: "mint",
     name: "TransactIQ", meta: "My own build, 22 rules",
     desc: "Catches ISO 20022 payment errors before a payment leaves the bank, explains them and suggests a fix with maker-checker approval.",
     problem: "About 1 in 10 cross-border payments fails first time, and Swift CBPR+ now rejects fully unstructured postal addresses. Analysts still read XML and guess the fix.",
@@ -49,7 +58,7 @@ const BUILDS = [
     link: { href: "https://github.com/waghanshul/transactiq", label: "View on GitHub" }
   },
   {
-    id: "pledgealpha", icon: "chart-pie", color: "mint",
+    id: "pledgealpha", icon: "chart-pie", color: "blue",
     name: "PledgeAlpha", meta: "My own build",
     desc: "Turns pledged mutual fund holdings into trading margin and suggests risk-adjusted options strategies.",
     problem: "Investors with mutual fund holdings leave margin unused when they trade options.",
@@ -57,6 +66,24 @@ const BUILDS = [
     result: "A working proof of concept.",
     tags: ["Mutual funds", "Margin", "Options"]
   },
+  {
+    id: "bearprint", icon: "trending-down", color: "pink",
+    name: "BearPrint Index", meta: "My own build",
+    desc: "A daily loss index built on market breadth that warns of a crash early and suggests a hedge.",
+    problem: "Most investors only notice a market sell-off once it has already hit their portfolio.",
+    did: "Built a market breadth-based loss index that tracks the proportion of losing stocks each day, shows the market's fear, greed and volatility, alerts users early to a possible crash and suggests valid hedges when markets fall.",
+    result: "A working proof of concept.",
+    tags: ["Market breadth", "Crash alerts", "Hedging"]
+  },
+  {
+    id: "tradeo", icon: "bot", color: "yellow",
+    name: "Tradeo", meta: "My own build",
+    desc: "A marketplace of curated algo trading strategies: pick one, set your risk limits, and it trades for you.",
+    problem: "Retail traders want algorithmic strategies but can't build or run them on their own.",
+    did: "Built a strategy marketplace where users pick a curated algo trading strategy, set their risk limits, and the platform executes trades automatically on their behalf.",
+    result: "A working proof of concept.",
+    tags: ["Algo trading", "Marketplace", "Risk limits"]
+  }
 ];
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
