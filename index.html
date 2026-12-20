@@ -33,8 +33,9 @@
           <a href="#experience">Experience</a>
           <a href="/assets/Anshul_Wagh_Resume.pdf" target="_blank" rel="noopener">Resume</a>
           <a href="https://github.com/waghanshul/transactiq" target="_blank" rel="noopener">TransactIQ <span data-icon="external-link" data-size="12"></span></a>
+          <span class="nav-light" aria-hidden="true"></span>
         </nav>
-        <a class="btn btn-teal btn-sm" href="#contact">Hire me</a>
+        <a class="btn btn-teal btn-sm" href="#contact">Contact me</a>
         <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu">Menu</button>
       </div>
       <nav class="mobile-menu" id="mobile-menu" aria-label="Main" hidden>
@@ -49,18 +50,18 @@
       <!-- Hero -->
       <section class="hero">
         <div class="container hero-grid">
-          <div class="hero-copy reveal">
-            <p class="hello">Hi, I'm Anshul.</p>
-            <h1>Fintech PM who builds the proof, not just the PRD.</h1>
-            <p class="hand">"Payments, KYC and wealth, from PRD to production."</p>
-            <p class="intro">Associate Product Manager at InCred Money, and builder of <a href="https://github.com/waghanshul/transactiq" target="_blank" rel="noopener">TransactIQ</a>, a payment repair tool for ISO 20022. I ship KYC, wealth and lending products at work, and build payments proofs of concept on my own.</p>
-            <div class="btn-row">
+          <div class="hero-copy">
+            <p class="hello enter" style="--i:0">Anshul Wagh, Pune</p>
+            <h1 class="enter" style="--i:1">Fintech PM who builds the proof, not just the PRD</h1>
+            <p class="hand enter" style="--i:2">Payments, KYC and wealth, from PRD to production</p>
+            <p class="intro enter" style="--i:3">Associate Product Manager at InCred Money, and builder of <a href="https://github.com/waghanshul/transactiq" target="_blank" rel="noopener">TransactIQ</a>, a payment repair tool for ISO 20022. I ship KYC, wealth and lending products at work, and build payments proofs of concept on my own.</p>
+            <div class="btn-row enter" style="--i:4">
               <a class="btn btn-teal" href="#builds">See what I've built <span data-icon="arrow-right" data-size="16"></span></a>
               <a class="btn btn-light" href="/assets/Anshul_Wagh_Resume.pdf" download>Resume <span data-icon="download" data-size="16"></span></a>
             </div>
           </div>
 
-          <div class="hero-visual reveal">
+          <div class="hero-visual enter" style="--i:2">
           <div class="portrait">
             <svg class="shield" viewBox="0 0 300 330" aria-hidden="true">
               <path d="M28 4 H272 A24 24 0 0 1 296 28 V228 Q296 238 287 243 L158 322 Q150 327 142 322 L13 243 Q4 238 4 228 V28 A24 24 0 0 1 28 4 Z" />
@@ -87,10 +88,11 @@
       <!-- Builds -->
       <section class="section" id="builds" aria-labelledby="builds-title">
         <div class="container">
-          <div class="center-head reveal">
+          <div class="center-head">
             <p class="eyebrow">From PRD to production</p>
             <h2 id="builds-title">What I've built</h2>
           </div>
+          <div class="feature" id="feature"></div>
           <div class="cards" id="cards"></div>
         </div>
       </section>
@@ -98,70 +100,72 @@
       <!-- Experience -->
       <section class="section section-tight" id="experience" aria-labelledby="exp-title">
         <div class="container">
-          <div class="center-head reveal">
+          <div class="center-head">
             <p class="eyebrow">Where I've shipped</p>
             <h2 id="exp-title">Experience</h2>
           </div>
           <ol class="jobs">
-            <li class="job reveal">
+            <li class="job">
               <p class="job-when">Jan 2026 – now</p>
               <h3>InCred Money</h3>
               <p class="job-role">Associate Product Manager, Bullion, KYC and analytics</p>
               <p>Own the Jira backlog for KYC and onboarding: user stories, acceptance criteria, sprint planning, UAT sign-off and releases. Shipped Unibo and Bullion, launched IFSL lending, and coordinated the Stocko trading integration.</p>
             </li>
-            <li class="job reveal">
+            <li class="job">
               <p class="job-when">Aug – Dec 2025</p>
               <h3>SpaceBasic</h3>
               <p class="job-role">Product Analyst Intern, payments and reimbursement</p>
               <p>Integrated payment gateways and event tracking into SpaceBasic Pay, and built the monitoring, escalation matrix and refund workflows that cut refund time by 70%.</p>
             </li>
-            <li class="job reveal">
+            <li class="job">
               <p class="job-when">May – Aug 2025</p>
               <h3>Tech Mahindra</h3>
               <p class="job-role">AI/ML Developer Intern, Project Indus</p>
               <p>Improved the dialect translation logic for Indus, Tech Mahindra's Indic-language LLM, raising translation accuracy from 89% to 98%.</p>
             </li>
-            <li class="job reveal">
+            <li class="job">
               <p class="job-when">Jan 2024 – Jan 2025</p>
               <h3>QuickVerse</h3>
               <p class="job-role">Co-founder</p>
               <p>Co-founded a campus quick-commerce drone delivery startup and scaled it to 20+ campuses and 10,000+ users.</p>
             </li>
           </ol>
-          <p class="edu reveal">AI Product Management Certification, IIM Tiruchirappalli (A+). B.E. in Computer Science Engineering. Google Business Intelligence, Google Project Management, and AWS Cloud and ML certifications.</p>
+          <p class="edu">AI Product Management Certification, IIM Tiruchirappalli (A+). B.E. in Computer Science Engineering. Google Business Intelligence, Google Project Management, and AWS Cloud and ML certifications.</p>
         </div>
       </section>
 
       <!-- Teams -->
       <section class="section" aria-labelledby="teams-title">
         <div class="container split">
-          <div class="reveal">
+          <div>
             <p class="eyebrow">Open to APM, Product Analyst and BA roles</p>
             <h2 id="teams-title">Need a PM on your fintech team?</h2>
-            <p class="lead">Payments teams, wealth and investing platforms, banks building digital products, and early-stage fintech founders. I write the PRD, run the sprint, read the SQL and sign off UAT. If that sounds useful, reach out.</p>
-            <a class="btn btn-ink" href="#contact">Let's talk <span data-icon="arrow-right" data-size="16"></span></a>
+            <p class="lead">Payments teams, wealth and investing platforms, banks building digital products, and early-stage fintech founders. I write the PRD, run the sprint, read the SQL and sign off UAT.</p>
+            <a class="btn btn-ink" href="#contact">Contact me <span data-icon="arrow-right" data-size="16"></span></a>
           </div>
           <div class="mini-grid">
-            <div class="mini reveal"><h3>Payments</h3><p>Gateways, refunds, reconciliation and ISO 20022 messages.</p></div>
-            <div class="mini reveal"><h3>KYC and onboarding</h3><p>Unified KYC flows, KYC/AML requirements and drop-off fixes.</p></div>
-            <div class="mini reveal"><h3>Wealth and investing</h3><p>Bonds, commodities, mutual funds and stockbroking journeys.</p></div>
-            <div class="mini reveal"><h3>Product analytics</h3><p>Event tracking, funnels and SQL on Athena and Snowflake.</p></div>
+            <div class="mini"><h3>Payments</h3><p>Gateways, refunds, reconciliation and ISO 20022 messages.</p></div>
+            <div class="mini"><h3>KYC and onboarding</h3><p>Unified KYC flows, KYC/AML requirements and drop-off fixes.</p></div>
+            <div class="mini"><h3>Wealth and investing</h3><p>Bonds, commodities, mutual funds and stockbroking journeys.</p></div>
+            <div class="mini"><h3>Product analytics</h3><p>Event tracking, funnels and SQL on Athena and Snowflake.</p></div>
           </div>
         </div>
       </section>
 
       <!-- Dark band -->
       <section class="dark" id="contact" aria-labelledby="contact-title">
-        <div class="container dark-inner reveal">
-          <p class="hand hand-teal">The stuff that doesn't fit on a resume.</p>
-          <h2 id="contact-title">Hiring for a fintech product team? Let's talk.</h2>
-          <p class="dark-lead">I'm based in Pune and open to remote roles. Email or call me about the role, or download my resume.</p>
+        <div class="container dark-inner">
+          <p class="hand hand-teal">The stuff that doesn't fit on a resume</p>
+          <h2 id="contact-title">Hiring for a fintech product team? Let's talk</h2>
+          <p class="dark-lead">I'm based in Pune and open to remote roles. Email me about the role, or call if it's quicker.</p>
           <div class="btn-row btn-row-center">
             <a class="btn btn-teal" href="mailto:anshulsanjaywagh@gmail.com">Email me <span data-icon="mail" data-size="16"></span></a>
-            <a class="btn btn-white" href="tel:+918600456711">Call +91 86004 56711 <span data-icon="phone" data-size="16"></span></a>
             <a class="btn btn-white" href="/assets/Anshul_Wagh_Resume.pdf" download>Download resume <span data-icon="download" data-size="16"></span></a>
           </div>
-          <p class="fine"><a href="tel:+918600456711">+91 86004 56711</a> · anshulsanjaywagh@gmail.com · <button type="button" class="copy" data-email="anshulsanjaywagh@gmail.com">Copy email</button><span class="copy-status" role="status" aria-live="polite"></span></p>
+          <ul class="fine">
+            <li><a href="tel:+918600456711"><span data-icon="phone" data-size="14"></span> +91 86004 56711</a></li>
+            <li><span data-icon="mail" data-size="14"></span> anshulsanjaywagh@gmail.com <button type="button" class="copy" data-email="anshulsanjaywagh@gmail.com">Copy</button><span class="copy-status" role="status" aria-live="polite"></span></li>
+          </ul>
         </div>
       </section>
     </main>

@@ -13,3 +13,8 @@ A static site: `index.html`, `styles.css`, `main.js`, and `assets/`. No build st
 3. Deploy. Every push to `main` redeploys automatically.
 
 Fonts (Lexend, Nunito Sans, Patrick Hand) and Lucide icons are self-hosted under the SIL Open Font License and ISC licence.
+
+## Credits
+
+- Design polish with [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), CC BY 4.0.
+- Motion patterns adapted from [21st.dev](https://21st.dev) and rebuilt in plain JavaScript: Morph Dialog by DHxWhy (MIT) and Limelight Nav by Hossain Jahed.
