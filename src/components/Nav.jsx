@@ -1,11 +1,10 @@
 import { useEffect, useState } from "react";
-import { motion, useScroll, useMotionValueEvent } from "motion/react";
-import { Layers, Briefcase, Send, FileText } from "lucide-react";
+import { motion, AnimatePresence, useScroll, useMotionValueEvent } from "motion/react";
 import { useSite, scrollToId } from "../hooks/useSite";
 import { CONTACT } from "../data/projects";
-import Magnetic from "./Magnetic";
 
 const LINKS = [["work", "Work"], ["experience", "Experience"], ["contact", "Contact"]];
+const EASE = [0.22, 1, 0.36, 1];
 
 function useActive() {
   const [active, setActive] = useState(null);
@@ -20,60 +19,66 @@ function useActive() {
   return active;
 }
 
-function PuneClock() {
-  const fmt = () => new Intl.DateTimeFormat("en-IN", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Kolkata" }).format(new Date());
-  const [t, setT] = useState(fmt);
-  useEffect(() => { const i = setInterval(() => setT(fmt()), 15000); return () => clearInterval(i); }, []);
-  return <span className="clock"><i className="live" />Pune <span className="tnum">{t}</span> IST</span>;
-}
-
-// Desktop: a top bar that hides on scroll down and returns on scroll up.
-export function TopNav() {
+// A quiet top bar. It steps out of the way when you scroll down and comes back when you scroll up.
+export default function Nav({ mobile }) {
   const { lenis } = useSite();
   const active = useActive();
   const { scrollY } = useScroll();
   const [hidden, setHidden] = useState(false);
   const [solid, setSolid] = useState(false);
+  const [menu, setMenu] = useState(false);
   useMotionValueEvent(scrollY, "change", (v) => {
     const prev = scrollY.getPrevious() ?? 0;
-    setHidden(v > prev && v > 400);
-    setSolid(v > 40);
+    setHidden(v > prev && v > 480 && !menu);
+    setSolid(v > 8);
   });
-  return (
-    <motion.header className={`topnav ${solid ? "is-solid" : ""}`} animate={{ y: hidden ? "-110%" : "0%" }} transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}>
-      <a className="brand" href="#top" onClick={(e) => { e.preventDefault(); lenis ? lenis.scrollTo(0, { duration: 1.4 }) : window.scrollTo({ top: 0, behavior: "smooth" }); }}>
-        <span className="brand-mark">AW</span><span className="brand-name">Anshul Wagh</span>
-      </a>
-      <nav aria-label="Sections">
-        {LINKS.map(([id, label]) => (
-          <a key={id} href={`#${id}`} className={active === id ? "is-active" : ""} onClick={(e) => { e.preventDefault(); scrollToId(lenis, id); }}>
-            {label}
-            {active === id && <motion.i layoutId="nav-pill" className="nav-pill" transition={{ type: "spring", stiffness: 380, damping: 30 }} />}
-          </a>
-        ))}
-      </nav>
-      <div className="topnav-right">
-        <PuneClock />
-        <Magnetic><a className="btn btn-ghost-light" href={CONTACT.resume} target="_blank" rel="noopener">Resume</a></Magnetic>
-      </div>
-    </motion.header>
-  );
-}
+  const go = (id) => (e) => { e.preventDefault(); setMenu(false); scrollToId(lenis, id); };
 
-// Mobile: a floating dock in thumb reach, with a sliding highlight.
-export function MobileDock() {
-  const { lenis } = useSite();
-  const active = useActive();
-  const items = [["work", "Work", Layers], ["experience", "Experience", Briefcase], ["contact", "Contact", Send]];
   return (
-    <motion.nav className="dock" aria-label="Sections" initial={{ y: 120 }} animate={{ y: 0 }} transition={{ delay: 0.6, type: "spring", stiffness: 260, damping: 26 }}>
-      {items.map(([id, label, Icon]) => (
-        <a key={id} href={`#${id}`} className={active === id ? "is-active" : ""} onClick={(e) => { e.preventDefault(); scrollToId(lenis, id); }}>
-          {active === id && <motion.i layoutId="dock-pill" className="dock-pill" transition={{ type: "spring", stiffness: 420, damping: 32 }} />}
-          <Icon size={18} strokeWidth={1.8} /><span>{label}</span>
-        </a>
-      ))}
-      <a href={CONTACT.resume} target="_blank" rel="noopener"><FileText size={18} strokeWidth={1.8} /><span>Resume</span></a>
-    </motion.nav>
+    <motion.header
+      className={`nav ${solid || menu ? "is-solid" : ""} ${menu ? "is-open" : ""}`}
+      animate={{ y: hidden ? "-100%" : "0%" }}
+      transition={{ duration: 0.4, ease: EASE }}
+    >
+      <div className="nav-bar">
+        <a className="nav-name" href="#top" onClick={go("top")}>Anshul Wagh</a>
+        {!mobile && (
+          <nav className="nav-links" aria-label="Sections">
+            {LINKS.map(([id, label]) => (
+              <a key={id} href={`#${id}`} className={active === id ? "is-active" : ""} onClick={go(id)}>
+                {active === id && <motion.i layoutId="nav-pill" className="nav-pill" transition={{ type: "spring", stiffness: 400, damping: 34 }} />}
+                <span>{label}</span>
+              </a>
+            ))}
+          </nav>
+        )}
+        {mobile ? (
+          <button className="nav-menu" onClick={() => setMenu((m) => !m)} aria-expanded={menu} aria-controls="nav-sheet">
+            {menu ? "Close" : "Menu"}
+          </button>
+        ) : (
+          <a className="btn btn-small" href={CONTACT.resume} target="_blank" rel="noopener">Resume</a>
+        )}
+      </div>
+
+      <AnimatePresence>
+        {mobile && menu && (
+          <motion.nav
+            id="nav-sheet"
+            className="nav-sheet"
+            aria-label="Sections"
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.35, ease: EASE }}
+          >
+            <div className="nav-sheet-inner">
+              {LINKS.map(([id, label]) => <a key={id} href={`#${id}`} onClick={go(id)}>{label}</a>)}
+              <a href={CONTACT.resume} target="_blank" rel="noopener">Resume</a>
+            </div>
+          </motion.nav>
+        )}
+      </AnimatePresence>
+    </motion.header>
   );
 }

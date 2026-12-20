@@ -1,42 +1,42 @@
 import { useRef } from "react";
-import { motion, useScroll, useTransform, useSpring } from "motion/react";
-import { GraduationCap, Code2 } from "lucide-react";
+import { motion, useScroll, useSpring } from "motion/react";
 import { EXPERIENCE } from "../data/projects";
 
-const EASE = [0.22, 1, 0.36, 1];
-
-function Role({ r, i }) {
-  return (
-    <motion.li className="role" initial="h" whileInView="s" viewport={{ once: true, amount: 0.4 }} variants={{ s: { transition: { staggerChildren: 0.07 } } }}>
-      <motion.span className="role-dot" variants={{ h: { scale: 0 }, s: { scale: 1, transition: { type: "spring", stiffness: 300, damping: 18 } } }} />
-      <motion.p className="role-when tnum" variants={{ h: { opacity: 0, x: -20 }, s: { opacity: 1, x: 0, transition: { duration: 0.6, ease: EASE } } }}>{r.when}</motion.p>
-      <h3 className="role-org"><span className="kmask"><motion.span variants={{ h: { y: "105%" }, s: { y: "0%", transition: { duration: 0.8, ease: EASE } } }}>{r.org}</motion.span></span></h3>
-      <motion.p className="role-title" variants={{ h: { opacity: 0, y: 14 }, s: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } } }}>{r.role}</motion.p>
-      <motion.p className="role-text" variants={{ h: { opacity: 0, y: 14 }, s: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } } }}>{r.text}</motion.p>
-    </motion.li>
-  );
-}
-
+// The thin line beside the roles fills in as you read down them.
 export default function Experience() {
   const ref = useRef(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.6", "end 0.7"] });
-  const line = useSpring(scrollYProgress, { stiffness: 120, damping: 28 });
-  const bigY = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.7", "end 0.6"] });
+  const fill = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
   return (
-    <section className="experience" id="experience" ref={ref}>
-      <div className="exp-side">
-        <motion.h2 className="section-title dark" style={{ y: bigY }}>
-          <motion.span className="kmask" initial="h" whileInView="s" viewport={{ once: true }}><motion.span style={{ display: "inline-block" }} variants={{ h: { y: "100%" }, s: { y: "0%", transition: { duration: 0.9, ease: EASE } } }}>Where I’ve</motion.span></motion.span>
-          <motion.span className="kmask" initial="h" whileInView="s" viewport={{ once: true }}><motion.span style={{ display: "inline-block" }} variants={{ h: { y: "100%" }, s: { y: "0%", transition: { duration: 0.9, ease: EASE, delay: 0.08 } } }}>shipped</motion.span></motion.span>
-        </motion.h2>
+    <section className="experience" id="experience">
+      <header className="section-head">
+        <h2>Experience</h2>
+        <p>Product roles in wealth, lending and payments, an AI internship, and a startup I co-founded.</p>
+      </header>
+
+      <div className="roles-wrap" ref={ref}>
+        <div className="roles-line" aria-hidden="true"><motion.i style={{ scaleY: fill }} /></div>
+        <ol className="roles">
+          {EXPERIENCE.map((r) => (
+            <li className="role" key={r.org}>
+              <p className="role-when tnum">{r.when}</p>
+              <div>
+                <h3>{r.org}</h3>
+                <p className="role-title">{r.role}</p>
+                <p className="role-text">{r.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
-      <div className="exp-main">
-        <div className="exp-line" aria-hidden="true"><motion.i style={{ scaleY: line }} /></div>
-        <ol className="roles">{EXPERIENCE.map((r, i) => <Role key={r.org} r={r} i={i} />)}</ol>
-        <motion.div className="edu" initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.4 }} transition={{ duration: 0.8, ease: EASE }}>
-          <div className="edu-card"><GraduationCap size={22} /><div><b>IIM Tiruchirappalli</b><span>AI Product Management certification, grade A+</span></div></div>
-          <div className="edu-card"><Code2 size={22} /><div><b>Computer Science Engineering</b><span>B.E. Also certified in Google Business Intelligence, Google Project Management, and AWS Cloud and ML</span></div></div>
-        </motion.div>
+
+      <div className="edu">
+        <h3>Education</h3>
+        <dl>
+          <div><dt>Computer Science Engineering</dt><dd>Bachelor of Engineering</dd></div>
+          <div><dt>IIM Tiruchirappalli</dt><dd>AI Product Management certification, grade A+</dd></div>
+          <div><dt>Certifications</dt><dd>Google Business Intelligence, Google Project Management, AWS Cloud and ML</dd></div>
+        </dl>
       </div>
     </section>
   );

@@ -47,7 +47,7 @@ export default function Tradeo({ step }) {
         <svg viewBox="0 0 100 40" className="chart chart-sm" preserveAspectRatio="none">
           <motion.path d="M0 30 L12 26 L24 28 L36 20 L48 22 L60 14 L72 18 L84 26 L100 34" fill="none" stroke="rgba(255,255,255,.7)" strokeWidth="1.2" strokeLinejoin="round"
             initial={false} animate={{ pathLength: step >= 2 ? 1 : 0 }} transition={{ duration: 1.6, ease: "linear" }} />
-          {step >= 3 && <line x1="0" x2="100" y1="32" y2="32" stroke="#F04438" strokeDasharray="2 2" vectorEffect="non-scaling-stroke" />}
+          {step >= 3 && <line x1="0" x2="100" y1="32" y2="32" stroke="#DE6E68" strokeDasharray="2 2" vectorEffect="non-scaling-stroke" />}
         </svg>
         <div className="orders">
           {ORDERS.map(([side, sym, up], i) => (

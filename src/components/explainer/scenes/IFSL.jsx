@@ -14,7 +14,7 @@ export default function IFSL({ step }) {
           <motion.span
             className="tile-loan"
             initial={false}
-            animate={step >= 1 ? { scale: [1, 1.08, 1], backgroundColor: "#FF5A1F", color: "#0D0F1E" } : { scale: 1 }}
+            animate={step >= 1 ? { scale: [1, 1.08, 1], backgroundColor: "#8CA0FF", color: "#0D0F1E" } : { scale: 1 }}
             transition={{ duration: 0.6 }}
           >Loan</motion.span>
         </div>

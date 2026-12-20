@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState } from "react";
 
-export const SiteCtx = createContext({ lenis: null, ready: false });
+export const SiteCtx = createContext({ lenis: null });
 export const useSite = () => useContext(SiteCtx);
 
 export function useMedia(query) {
@@ -16,8 +16,9 @@ export function useMedia(query) {
 
 // Smooth-scroll to an in-page anchor, through Lenis when it's running
 export function scrollToId(lenis, id) {
-  const el = document.getElementById(id);
-  if (!el) return;
-  if (lenis) lenis.scrollTo(el, { offset: 0, duration: 1.4 });
+  const el = id === "top" ? 0 : document.getElementById(id);
+  if (el == null) return;
+  if (lenis) lenis.scrollTo(el, { offset: id === "top" ? 0 : -64, duration: 1.2 });
+  else if (el === 0) window.scrollTo({ top: 0, behavior: "smooth" });
   else el.scrollIntoView({ behavior: "smooth" });
 }

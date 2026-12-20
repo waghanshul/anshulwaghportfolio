@@ -29,7 +29,7 @@ export default function BearPrint({ step }) {
         <div className="panel-head">Today’s market</div>
         <div className="heat">
           {cells.map((down, i) => (
-            <motion.i key={i} animate={{ backgroundColor: (step >= 2 ? i % 10 < 7 : down) ? "#F04438" : "#12B76A" }} transition={{ duration: 0.4 }} />
+            <motion.i key={i} animate={{ backgroundColor: (step >= 2 ? i % 10 < 7 : down) ? "#DE6E68" : "#4EBA87" }} transition={{ duration: 0.4 }} />
           ))}
         </div>
       </At>
@@ -39,7 +39,7 @@ export default function BearPrint({ step }) {
         <div className="panel-head">Fear and greed</div>
         <div className="fg">
           <svg viewBox="0 0 100 52">
-            <defs><linearGradient id="fg" x1="0" x2="1"><stop offset="0" stopColor="#F04438" /><stop offset=".5" stopColor="#F79009" /><stop offset="1" stopColor="#12B76A" /></linearGradient></defs>
+            <defs><linearGradient id="fg" x1="0" x2="1"><stop offset="0" stopColor="#DE6E68" /><stop offset=".5" stopColor="#D6A652" /><stop offset="1" stopColor="#4EBA87" /></linearGradient></defs>
             <path d="M10 48 A40 40 0 0 1 90 48" fill="none" stroke="url(#fg)" strokeWidth="7" strokeLinecap="round" />
           </svg>
           <motion.i className="needle" initial={false} animate={{ rotate: fear ? (step >= 2 ? -62 : -35) : 10 }} transition={{ type: "spring", stiffness: 120, damping: 12 }} />
@@ -51,7 +51,7 @@ export default function BearPrint({ step }) {
       <At x={50} y={8} w={46} h={50} className="panel">
         <div className="panel-head">BearPrint Index, % of stocks down</div>
         <svg viewBox={`0 0 ${W} ${H}`} className="chart" preserveAspectRatio="none">
-          <line x1="0" x2={W} y1={H - (TH / 100) * H} y2={H - (TH / 100) * H} stroke="#F04438" strokeDasharray="2 2" vectorEffect="non-scaling-stroke" opacity={step >= 2 ? 1 : 0.35} />
+          <line x1="0" x2={W} y1={H - (TH / 100) * H} y2={H - (TH / 100) * H} stroke="#DE6E68" strokeDasharray="2 2" vectorEffect="non-scaling-stroke" opacity={step >= 2 ? 1 : 0.35} />
           <motion.path d={PATH} fill="none" stroke="var(--orange)" strokeWidth="1.4" strokeLinejoin="round" strokeLinecap="round" initial={false}
             animate={{ pathLength: fear ? (step >= 2 ? 1 : 0.62) : 0 }} transition={{ duration: 1.2, ease: EASE }} />
         </svg>

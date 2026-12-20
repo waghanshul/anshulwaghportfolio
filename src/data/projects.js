@@ -206,14 +206,18 @@ export const EXPERIENCE = [
   },
 ];
 
-export const TICKER = [
-  ["TransactIQ", "22 validation rules"],
-  ["Unibo", "5+ products, one KYC"],
-  ["IFSL lending", "450,000+ users"],
-  ["Onboarding", "+10% completion"],
-  ["Indus LLM", "89% → 98% accuracy"],
-  ["SpaceBasic Pay", "refunds 70% faster"],
-  ["QuickVerse", "10,000+ users"],
+// The four numbers under the hero
+export const STATS = [
+  { value: 450000, suffix: "+", label: "active users on the platform where I launched lending" },
+  { value: 5, suffix: "+", label: "investment products served by one KYC flow I specified" },
+  { value: 70, suffix: "%", label: "faster refunds from the workflows I built at SpaceBasic" },
+  { value: 98, suffix: "%", label: "translation accuracy at Tech Mahindra, up from 89%" },
+];
+
+// Work is shown in two groups
+export const GROUPS = [
+  { title: "Shipped at work", text: "Products I owned or delivered at InCred Money and Tech Mahindra.", ids: ["unibo", "bullion", "ifsl", "analytics", "indus"] },
+  { title: "Built on my own", text: "Proofs of concept I designed and coded to learn a new corner of finance.", ids: ["transactiq", "pledgealpha", "bearprint", "tradeo"] },
 ];
 
 export const CONTACT = {
