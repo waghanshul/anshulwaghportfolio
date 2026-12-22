@@ -11,12 +11,12 @@ export default function Slogan() {
   // smaller travel on phones so neither line leaves the screen
   const x1 = useTransform(p, [0, 1], mobile ? ["8%", "0%"] : ["14%", "0%"]);
   const x2 = useTransform(p, [0, 1], mobile ? ["-6%", "0%"] : ["-12%", "2%"]);
-  const color = useTransform(p, mobile ? [0, 0.7] : [0.2, 1], ["#C4CCE6", "#2D47D6"]);
+  const opacity = useTransform(p, mobile ? [0, 0.7] : [0.2, 1], [0.25, 1]);
   return (
     <section className="slogan" ref={ref}>
       <h2 className="slogan-lines">
-        <motion.span style={{ x: x1, color }}>Build the proof.</motion.span>
-        <motion.span style={{ x: x2, color }}><i className="slogan-pill" aria-hidden="true" />Then write the PRD.</motion.span>
+        <motion.span style={{ x: x1, opacity }}>Build the proof.</motion.span>
+        <motion.span style={{ x: x2, opacity }}><i className="slogan-pill" aria-hidden="true" />Then write the PRD.</motion.span>
       </h2>
       <div className="slogan-foot">
         <p className="pill-label">My approach</p>

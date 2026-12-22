@@ -9,6 +9,7 @@ export default function Dome({ children, className = "", id }) {
   return (
     <div className={`dome-wrap ${className}`} ref={ref} id={id}>
       <motion.div className="dome" style={{ scale }} aria-hidden="true" />
+      <div className="dome-rest" aria-hidden="true" />
       <div className="dome-content">{children}</div>
     </div>
   );

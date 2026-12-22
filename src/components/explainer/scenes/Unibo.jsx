@@ -1,11 +1,12 @@
 import { motion } from "motion/react";
-import { Stage, At, Reveal, Check, Wires, Wire, EASE } from "../kit";
+import { Stage, At, Reveal, Check, Wires, Wire, EASE, useLive } from "../kit";
 
 const PRODUCTS = ["Bonds", "Unlisted equity", "Commodities", "Indian stocks", "US stocks"];
 const FLOW = ["PAN", "Aadhaar eKYC", "Bank account", "Selfie + liveness", "Risk profile"];
 
 export default function Unibo({ step }) {
   const merged = step >= 1;
+  const live = useLive();
   return (
     <Stage>
       {/* products */}
@@ -39,7 +40,7 @@ export default function Unibo({ step }) {
       {/* engine */}
       <At x={40} y={36} w={18} h={28} className="engine" initial={false}
         animate={merged ? { opacity: 1, scale: 1 } : { opacity: 0.25, scale: 0.9 }} transition={{ duration: 0.6, ease: EASE }}>
-        <motion.span className="engine-ring" animate={merged ? { rotate: 360 } : { rotate: 0 }} transition={{ duration: 8, repeat: Infinity, ease: "linear" }} />
+        <motion.span className="engine-ring" animate={merged && live ? { rotate: 360 } : { rotate: 0 }} transition={merged && live ? { duration: 8, repeat: Infinity, ease: "linear" } : { duration: 0 }} />
         <b>Unibo</b><small>KYC service</small>
       </At>
 

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
+import { LiveCtx } from "./kit";
 import TransactIQ from "./scenes/TransactIQ";
 import Unibo from "./scenes/Unibo";
 import Bullion from "./scenes/Bullion";
@@ -42,7 +43,7 @@ export default function Explainer({ id, steps, playing = true, compact = false, 
   if (compact) {
     return (
       <div className="explainer is-compact" aria-hidden="true">
-        <Scene step={step} key={`${id}-${playing ? "p" : "s"}`} />
+        <LiveCtx.Provider value={!compact || playing}><Scene step={step} key={`${id}-${playing ? "p" : "s"}`} /></LiveCtx.Provider>
       </div>
     );
   }

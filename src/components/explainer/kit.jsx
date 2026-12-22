@@ -1,5 +1,9 @@
 import { motion, animate } from "motion/react";
-import { useEffect, useRef } from "react";
+import { createContext, useContext, useEffect, useRef } from "react";
+
+// false on card previews that are resting: looping bits stop so idle cards cost nothing
+export const LiveCtx = createContext(true);
+export const useLive = () => useContext(LiveCtx);
 
 // A 16:10 stage. Everything inside is positioned in % and sized in container units (cqw),
 // so an explainer looks identical in a small card and in the full-screen case view.
@@ -64,20 +68,22 @@ export function Wire({ d, show = true, delay = 0, color = "rgba(255,255,255,.35)
   );
 }
 
-// A dot that travels along a straight path, looping while `on`
+// A dot that travels along a straight path, looping while `on`.
+// It moves with transforms (no layout work): the track fills its parent, so a % shift
+// of the track equals a % of the parent.
 export function Packet({ from, to, on = true, delay = 0, dur = 1.4, color = "var(--orange)", size = 1.4, repeat = Infinity }) {
+  const live = useLive();
+  const run = on && live;
+  const loop = { duration: dur, delay, repeat, ease: "easeInOut" };
   return (
     <motion.span
-      className="packet"
-      style={{ width: `${size}cqw`, height: `${size}cqw`, background: color }}
-      initial={false}
-      animate={
-        on
-          ? { left: [`${from[0]}%`, `${to[0]}%`], top: [`${from[1]}%`, `${to[1]}%`], opacity: [0, 1, 1, 0] }
-          : { opacity: 0 }
-      }
-      transition={on ? { duration: dur, delay, repeat, ease: "easeInOut", times: [0, 0.15, 0.85, 1] } : { duration: 0.2 }}
-    />
+      className="packet-track"
+      initial={{ opacity: 0, x: "0%", y: "0%" }}
+      animate={run ? { x: ["0%", `${to[0] - from[0]}%`], y: ["0%", `${to[1] - from[1]}%`], opacity: [0, 1, 1, 0] } : { opacity: 0 }}
+      transition={run ? { x: loop, y: loop, opacity: { ...loop, ease: "linear", times: [0, 0.15, 0.85, 1] } } : { duration: 0.2 }}
+    >
+      <span className="packet" style={{ left: `${from[0]}%`, top: `${from[1]}%`, width: `${size}cqw`, height: `${size}cqw`, background: color }} />
+    </motion.span>
   );
 }
 

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { MotionConfig, useReducedMotion } from "motion/react";
 import Lenis from "lenis";
+import { frame, cancelFrame } from "motion";
 import { SiteCtx, useMedia } from "./hooks/useSite";
 import Nav from "./components/Nav";
 import Hero from "./components/Hero";
@@ -20,12 +21,14 @@ export default function App() {
   // smooth scrolling
   useEffect(() => {
     if (reduce) return;
-    const l = new Lenis({ lerp: 0.085, smoothWheel: true, syncTouch: false });
-    let raf;
-    const loop = (t) => { l.raf(t); raf = requestAnimationFrame(loop); };
-    raf = requestAnimationFrame(loop);
+    // Phones keep their own native scrolling, which is already smooth.
+    if (window.matchMedia("(pointer: coarse)").matches) return;
+    const l = new Lenis({ lerp: 0.12, smoothWheel: true, syncTouch: false, autoRaf: false });
+    // drive Lenis from Motion's frame loop so scroll and animations update in the same frame
+    const update = (data) => l.raf(data.timestamp);
+    frame.update(update, true);
     setLenis(l);
-    return () => { cancelAnimationFrame(raf); l.destroy(); setLenis(null); };
+    return () => { cancelFrame(update); l.destroy(); setLenis(null); };
   }, [reduce]);
 
   // lock the page while a project is open

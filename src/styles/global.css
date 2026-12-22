@@ -60,8 +60,8 @@ section { width: 100%; max-width: var(--max); margin: 0 auto; padding-left: var(
 .nav .btn-small:hover { background: #2B2F38; }
 
 /* nav */
-.nav { position: fixed; inset: 0 0 auto; z-index: 50; transition: background-color .3s, box-shadow .3s; }
-.nav.is-solid { background: rgba(238, 242, 248, .82); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); box-shadow: 0 1px 0 var(--line); }
+.nav { position: fixed; inset: 0 0 auto; z-index: 50; transition: background-color .3s, box-shadow .3s; will-change: transform; }
+.nav.is-solid { background: rgba(238, 242, 248, .96); box-shadow: 0 1px 0 var(--line); }
 .nav-bar { max-width: var(--max); margin: 0 auto; height: 64px; padding: 0 var(--pad); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .nav-name { font-size: 19px; font-weight: 600; letter-spacing: -0.01em; }
 .nav-links { display: flex; gap: 4px; }
@@ -289,29 +289,31 @@ html, body { overflow-x: clip; }
 
 /* white dome that rises behind a section */
 .dome-wrap { position: relative; overflow: clip; padding-top: clamp(90px, 11vw, 160px); padding-bottom: clamp(60px, 8vw, 120px); }
-.dome { position: absolute; left: 50%; top: 0; width: 150vw; height: 100%; margin-left: -75vw; background: var(--surface);
-  border-radius: 75vw 75vw 50% 50% / 75vw 75vw 160px 160px; transform-origin: 50% 0; will-change: transform; }
+.dome { position: absolute; left: 50%; top: 0; width: 150vw; height: var(--cap); margin-left: -75vw; background: var(--surface);
+  border-radius: 50% 50% 0 0 / 75vw 75vw 0 0; transform-origin: 50% 0; will-change: transform; }
+.dome-wrap { --cap: calc(75vw + 20vh); }
+.dome-rest { position: absolute; left: 0; right: 0; top: calc(var(--cap) - 2px); bottom: 0; background: var(--surface); border-radius: 0 0 50% 50% / 0 0 160px 160px; }
 .dome-content { position: relative; }
 .dome-wrap .work, .dome-wrap .experience { padding-top: 48px; }
 
 /* full screen visual that shrinks into a circle */
 .morph { position: relative; height: 270vh; max-width: none; padding: 0; margin-top: clamp(60px, 8vw, 120px); }
 .morph-sticky { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; }
-.morph-media { position: absolute; inset: 0; will-change: clip-path; }
-.morph-scale { position: absolute; inset: 0; transform-origin: 24% 50%; }
+.morph-window { position: absolute; border-radius: 50%; overflow: hidden; clip-path: circle(50% at 50% 50%); will-change: transform; }
+.morph-scene { position: absolute; will-change: transform; }
 .morph-text { position: absolute; left: 59%; right: var(--pad); top: 50%; translate: 0 -50%; max-width: 500px; }
 .morph-text h2 { margin-top: 18px; font-size: clamp(36px, 3.8vw, 58px); line-height: 1.05; }
 .morph-text > p:not(.pill-label) { margin-top: 20px; font-size: 18px; color: var(--ink-2); }
 .morph-text .btn { margin-top: 28px; }
 
 .pay { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(70% 80% at 24% 45%, #283350 0%, #161B28 55%, #0D1017 100%); }
-.pay::before { content: ""; position: absolute; inset: -5%; filter: blur(22px);
+.pay::before { content: ""; position: absolute; inset: 0;
   background:
-    radial-gradient(circle at 72% 22%, rgba(255, 214, 170, .16) 0 5%, transparent 6%),
-    radial-gradient(circle at 88% 64%, rgba(160, 180, 255, .14) 0 8%, transparent 9%),
-    radial-gradient(circle at 56% 84%, rgba(255, 255, 255, .08) 0 6%, transparent 7%),
-    radial-gradient(circle at 8% 18%, rgba(160, 180, 255, .12) 0 7%, transparent 8%),
-    radial-gradient(circle at 12% 86%, rgba(255, 214, 170, .1) 0 5%, transparent 6%); }
+    radial-gradient(circle at 72% 22%, rgba(255, 214, 170, .14) 0, transparent 9%),
+    radial-gradient(circle at 88% 64%, rgba(160, 180, 255, .12) 0, transparent 12%),
+    radial-gradient(circle at 56% 84%, rgba(255, 255, 255, .07) 0, transparent 9%),
+    radial-gradient(circle at 8% 18%, rgba(160, 180, 255, .1) 0, transparent 11%),
+    radial-gradient(circle at 12% 86%, rgba(255, 214, 170, .09) 0, transparent 9%); }
 .pay-glow { position: absolute; width: 70vmax; height: 70vmax; left: 24%; top: 50%; translate: -50% -50%; background: radial-gradient(circle, rgba(74, 99, 236, .38), transparent 60%); }
 .pay-phone { position: absolute; left: 24%; top: 50%; width: min(300px, 24vmax); aspect-ratio: 9 / 19; translate: -50% -50%; rotate: -14deg; background: #0A0B0F; border-radius: 44px; padding: 11px; box-shadow: 0 50px 90px -20px rgba(0, 0, 0, .7), inset 0 0 0 2px #2B2E37; }
 .pay-notch { position: absolute; left: 50%; top: 11px; width: 32%; height: 22px; translate: -50% 0; background: #0A0B0F; border-radius: 0 0 14px 14px; z-index: 2; }
@@ -335,7 +337,8 @@ html, body { overflow-x: clip; }
 /* two sliding lines */
 .slogan { padding-top: clamp(120px, 14vw, 200px); padding-bottom: clamp(110px, 13vw, 180px); }
 .slogan-lines { display: flex; flex-direction: column; font-size: clamp(54px, 8vw, 134px); font-weight: 500; letter-spacing: -0.03em; line-height: 1.02; }
-.slogan-lines span { display: block; white-space: nowrap; }
+.slogan-lines { color: var(--accent); }
+.slogan-lines span { display: block; white-space: nowrap; will-change: transform, opacity; }
 .slogan-lines span:nth-child(2) { padding-left: .6em; }
 .slogan-pill { display: inline-block; width: .66em; height: .32em; margin-right: .28em; border-radius: 1em; background: #D3DAF6; vertical-align: .2em; }
 .slogan-foot { display: grid; grid-template-columns: auto minmax(0, 520px) auto; gap: 24px 48px; align-items: start; justify-content: space-between; margin-top: clamp(56px, 7vw, 96px); }
@@ -368,9 +371,10 @@ html, body { overflow-x: clip; }
   .mq-solid { position: relative; inset: auto; clip-path: none;
     -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%);
             mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%); }
-  .dome { width: 220vw; margin-left: -110vw; border-radius: 110vw 110vw 50% 50% / 110vw 110vw 80px 80px; }
+  .dome-wrap { --cap: calc(110vw + 70vh); }
+  .dome { width: 220vw; margin-left: -110vw; border-radius: 50% 50% 0 0 / 110vw 110vw 0 0; }
+  .dome-rest { border-radius: 0 0 50% 50% / 0 0 80px 80px; }
   .morph { height: 240vh; height: 240lvh; }
-  .morph-scale { transform-origin: 50% var(--cy); }
   .morph-text { left: 20px; right: 20px; translate: none; max-width: none; }
   .morph-text h2 { font-size: 30px; margin-top: 10px; }
   .morph-text > p:not(.pill-label) { font-size: 15.5px; line-height: 1.5; margin-top: 10px; }

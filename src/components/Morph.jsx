@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { motion, useScroll, useTransform, useMotionTemplate } from "motion/react";
+import { motion, useScroll, useTransform } from "motion/react";
 import { useSite, scrollToId } from "../hooks/useSite";
 
 // A full-screen payment visual that shrinks into a circle as you scroll,
@@ -32,39 +32,67 @@ function PaymentScene() {
   );
 }
 
-export default function Morph({ mobile }) {
-  const ref = useRef(null);
-  const { lenis } = useSite();
-  const { scrollYProgress: p } = useScroll({ target: ref, offset: ["start start", "end end"] });
-
-  // circle radius and centre, in viewport units
-  // Phones: size the final circle from the screen width (stable while Safari's toolbar
-  // shows or hides) and put the text right under it. Desktop: % of the panel.
-  const [w, setW] = useState(typeof window !== "undefined" ? window.innerWidth : 390);
+function useViewport() {
+  const read = () => ({ w: window.innerWidth, h: Math.max(window.innerHeight, document.documentElement.clientHeight) });
+  const [vp, setVp] = useState(() => (typeof window !== "undefined" ? read() : { w: 1440, h: 900 }));
   useEffect(() => {
-    const on = () => setW((prev) => (Math.abs(prev - window.innerWidth) > 1 ? window.innerWidth : prev));
+    // on phones, ignore height-only changes (Safari's toolbar) so nothing jumps
+    const on = () => setVp((prev) => {
+      const next = read();
+      if (Math.abs(prev.w - next.w) < 2 && (next.w < 761 || Math.abs(prev.h - next.h) < 2)) return prev;
+      return next;
+    });
     window.addEventListener("resize", on);
     return () => window.removeEventListener("resize", on);
   }, []);
-  const mR = Math.round(w * 0.38);          // final radius, px
-  const mCy = mR + 32;                      // final centre from the top, px
-  const r = useTransform(p, [0, 0.6], mobile ? [w * 2.4, mR] : [135, 36]);
-  const cx = useTransform(p, [0, 0.6], mobile ? [50, 50] : [50, 24]);
-  const cy = useTransform(p, [0, 0.6], mobile ? [mCy, mCy] : [50, 50]);
-  const clipPath = mobile
-    ? useMotionTemplate`circle(${r}px at ${cx}% ${cy}px)`
-    : useMotionTemplate`circle(${r}% at ${cx}% ${cy}%)`;
-  const scale = useTransform(p, [0, 0.6], [1.12, 1]);
+  return vp;
+}
+
+/*
+  How the circle works without repainting every frame:
+  a round window of the final size is scaled up to cover the screen and shrinks back to 1.
+  The scene inside gets the opposite scale and shift, so it stays put on screen.
+  Both are plain transforms, which the graphics chip moves without redrawing pixels.
+*/
+export default function Morph({ mobile }) {
+  const ref = useRef(null);
+  const { lenis } = useSite();
+  const { w, h } = useViewport();
+  const { scrollYProgress: p } = useScroll({ target: ref, offset: ["start start", "end end"] });
+
+  const R = mobile ? Math.round(w * 0.38) : Math.round(Math.hypot(w, h) * 0.255); // final radius
+  const C = mobile ? { x: w / 2, y: R + 32 } : { x: w * 0.24, y: h / 2 };          // final centre
+  const S = { x: w / 2, y: h / 2 };                                                // start centre
+  const far = Math.hypot(w / 2, h / 2);                                            // covers the screen
+  const s0 = (far / R) * 1.04;
+
+  const s = useTransform(p, [0, 0.6], [s0, 1]);
+  const tx = useTransform(p, [0, 0.6], [S.x - C.x, 0]);
+  const ty = useTransform(p, [0, 0.6], [S.y - C.y, 0]);
+  const zoom = useTransform(p, [0, 0.6], [1.12, 1]);
+  // the scene counter-moves so it stays fixed on screen
+  const ix = useTransform(() => -tx.get() / s.get());
+  const iy = useTransform(() => -ty.get() / s.get());
+  const is = useTransform(() => zoom.get() / s.get());
+
   const textO = useTransform(p, mobile ? [0.62, 0.8] : [0.57, 0.75], [0, 1]);
   const textY = useTransform(p, mobile ? [0.62, 0.82] : [0.57, 0.78], [30, 0]);
 
   return (
     <section className="morph" ref={ref} aria-label="How I work">
-      <div className="morph-sticky" style={mobile ? { "--cy": `${mCy}px`, "--r": `${mR}px` } : undefined}>
-        <motion.div className="morph-media" style={{ clipPath }}>
-          <motion.div className="morph-scale" style={{ scale }}><PaymentScene /></motion.div>
+      <div className="morph-sticky" style={{ "--cy": `${C.y}px`, "--cx": `${C.x}px` }}>
+        <motion.div
+          className="morph-window"
+          style={{ left: C.x - R, top: C.y - R, width: R * 2, height: R * 2, x: tx, y: ty, scale: s }}
+        >
+          <motion.div
+            className="morph-scene"
+            style={{ left: -(C.x - R), top: -(C.y - R), width: w, height: h, x: ix, y: iy, scale: is, transformOrigin: `${C.x}px ${C.y}px` }}
+          >
+            <PaymentScene />
+          </motion.div>
         </motion.div>
-        <motion.div className="morph-text" style={{ opacity: textO, y: textY, ...(mobile ? { top: mCy + mR + 28 } : {}) }}>
+        <motion.div className="morph-text" style={{ opacity: textO, y: textY, ...(mobile ? { top: C.y + R + 28 } : {}) }}>
           <p className="pill-label">How I work</p>
           <h2>Fintech moves fast. So I build to learn.</h2>
           <p>
