@@ -296,7 +296,7 @@ html, body { overflow-x: clip; }
 
 /* full screen visual that shrinks into a circle */
 .morph { position: relative; height: 270vh; max-width: none; padding: 0; margin-top: clamp(60px, 8vw, 120px); }
-.morph-sticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.morph-sticky { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; }
 .morph-media { position: absolute; inset: 0; will-change: clip-path; }
 .morph-scale { position: absolute; inset: 0; transform-origin: 24% 50%; }
 .morph-text { position: absolute; left: 59%; right: var(--pad); top: 50%; translate: 0 -50%; max-width: 500px; }
@@ -362,22 +362,33 @@ html, body { overflow-x: clip; }
   .b1 { --s: 78px; left: -1%; } .b2 { --s: 66px; } .b3 { --s: 70px; } .b4 { --s: 74px; right: -1%; }
   .bubble-in span { font-size: 11px; }
   .bubble-in svg { width: 18px; height: 18px; }
-  .mq { font-size: 19vw; }
+  .mq { font-size: 17vw; }
   .mq-outline { -webkit-text-stroke-width: 1px; -webkit-mask-image: linear-gradient(90deg, #000 8%, transparent 8%, transparent 92%, #000 92%); mask-image: linear-gradient(90deg, #000 8%, transparent 8%, transparent 92%, #000 92%); }
-  .mq-solid { clip-path: inset(0 8% 0 8%); }
+  .mq-outline { display: none; }
+  .mq-solid { position: relative; inset: auto; clip-path: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%);
+            mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%); }
   .dome { width: 220vw; margin-left: -110vw; border-radius: 110vw 110vw 50% 50% / 110vw 110vw 80px 80px; }
-  .morph { height: 230vh; }
-  .morph-scale { transform-origin: 50% 27%; }
-  .morph-text { left: 20px; right: 20px; top: auto; bottom: calc(28px + env(safe-area-inset-bottom)); translate: none; max-width: none; }
-  .morph-text h2 { font-size: 32px; margin-top: 12px; }
-  .morph-text > p:not(.pill-label) { font-size: 16px; margin-top: 12px; }
+  .morph { height: 240vh; height: 240lvh; }
+  .morph-scale { transform-origin: 50% var(--cy); }
+  .morph-text { left: 20px; right: 20px; translate: none; max-width: none; }
+  .morph-text h2 { font-size: 30px; margin-top: 10px; }
+  .morph-text > p:not(.pill-label) { font-size: 15.5px; line-height: 1.5; margin-top: 10px; }
   .morph-text .btn { margin-top: 18px; }
-  .pay-glow { left: 50%; top: 27%; }
-  .pay-phone { left: 50%; top: 27%; width: 36vw; border-radius: 30px; padding: 8px; }
+  .pay-glow { left: 50%; top: var(--cy); width: 120vw; height: 120vw; }
+  .pay { background: radial-gradient(90% 60% at 50% var(--cy), #283350 0%, #161B28 55%, #0D1017 100%); }
+  .pay-phone { left: 50%; top: var(--cy); width: 22vw; border-radius: 30px; padding: 8px; }
   .pay-screen { border-radius: 23px; }
   .pay-notch { top: 8px; height: 15px; }
   .pay-chip { font-size: 12px; padding: 7px 12px; }
-  .pay-chip-a { left: 56%; top: 10%; } .pay-chip-b { left: 6%; top: 44%; }
+  .pay-chip { font-size: 12px; padding: 6px 11px; gap: 7px; }
+  .pay-chip i { width: 7px; height: 7px; }
+  .pay-chip-a { left: 42%; top: calc(var(--cy) - 118px); } .pay-chip-b { left: 20%; top: calc(var(--cy) + 58px); }
+  .pay-screen { padding: 26% 8% 8%; }
+  .pay-check { width: 40%; }
+  .pay-title { margin-top: 30%; font-size: 11px; }
+  .pay-amt { font-size: 13px; }
+  .pay-list { display: none; }
   .slogan-lines { font-size: 9vw; }
   .slogan-lines span:nth-child(2) { padding-left: 0; }
   .slogan-pill { display: none; }

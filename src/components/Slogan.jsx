@@ -1,14 +1,17 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { CONTACT } from "../data/projects";
+import { useMedia } from "../hooks/useSite";
 
 // Two big lines that slide at different speeds and darken as they arrive.
 export default function Slogan() {
   const ref = useRef(null);
   const { scrollYProgress: p } = useScroll({ target: ref, offset: ["start end", "center 0.45"] });
-  const x1 = useTransform(p, [0, 1], ["14%", "0%"]);
-  const x2 = useTransform(p, [0, 1], ["-12%", "2%"]);
-  const color = useTransform(p, [0.2, 1], ["#C4CCE6", "#2D47D6"]);
+  const mobile = useMedia("(max-width: 760px)");
+  // smaller travel on phones so neither line leaves the screen
+  const x1 = useTransform(p, [0, 1], mobile ? ["8%", "0%"] : ["14%", "0%"]);
+  const x2 = useTransform(p, [0, 1], mobile ? ["-6%", "0%"] : ["-12%", "2%"]);
+  const color = useTransform(p, mobile ? [0, 0.7] : [0.2, 1], ["#C4CCE6", "#2D47D6"]);
   return (
     <section className="slogan" ref={ref}>
       <h2 className="slogan-lines">

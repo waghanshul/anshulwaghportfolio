@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform, useMotionTemplate } from "motion/react";
 import { useSite, scrollToId } from "../hooks/useSite";
 
@@ -38,21 +38,33 @@ export default function Morph({ mobile }) {
   const { scrollYProgress: p } = useScroll({ target: ref, offset: ["start start", "end end"] });
 
   // circle radius and centre, in viewport units
-  const r = useTransform(p, [0, 0.6], mobile ? [120, 33] : [110, 30]);
+  // Phones: size the final circle from the screen width (stable while Safari's toolbar
+  // shows or hides) and put the text right under it. Desktop: % of the panel.
+  const [w, setW] = useState(typeof window !== "undefined" ? window.innerWidth : 390);
+  useEffect(() => {
+    const on = () => setW((prev) => (Math.abs(prev - window.innerWidth) > 1 ? window.innerWidth : prev));
+    window.addEventListener("resize", on);
+    return () => window.removeEventListener("resize", on);
+  }, []);
+  const mR = Math.round(w * 0.38);          // final radius, px
+  const mCy = mR + 32;                      // final centre from the top, px
+  const r = useTransform(p, [0, 0.6], mobile ? [w * 2.4, mR] : [135, 36]);
   const cx = useTransform(p, [0, 0.6], mobile ? [50, 50] : [50, 24]);
-  const cy = useTransform(p, [0, 0.6], mobile ? [50, 27] : [50, 50]);
-  const clipPath = useMotionTemplate`circle(${r}vmax at ${cx}% ${cy}%)`;
+  const cy = useTransform(p, [0, 0.6], mobile ? [mCy, mCy] : [50, 50]);
+  const clipPath = mobile
+    ? useMotionTemplate`circle(${r}px at ${cx}% ${cy}px)`
+    : useMotionTemplate`circle(${r}% at ${cx}% ${cy}%)`;
   const scale = useTransform(p, [0, 0.6], [1.12, 1]);
-  const textO = useTransform(p, [0.57, 0.75], [0, 1]);
-  const textY = useTransform(p, [0.57, 0.78], [40, 0]);
+  const textO = useTransform(p, mobile ? [0.62, 0.8] : [0.57, 0.75], [0, 1]);
+  const textY = useTransform(p, mobile ? [0.62, 0.82] : [0.57, 0.78], [30, 0]);
 
   return (
     <section className="morph" ref={ref} aria-label="How I work">
-      <div className="morph-sticky">
+      <div className="morph-sticky" style={mobile ? { "--cy": `${mCy}px`, "--r": `${mR}px` } : undefined}>
         <motion.div className="morph-media" style={{ clipPath }}>
           <motion.div className="morph-scale" style={{ scale }}><PaymentScene /></motion.div>
         </motion.div>
-        <motion.div className="morph-text" style={{ opacity: textO, y: textY }}>
+        <motion.div className="morph-text" style={{ opacity: textO, y: textY, ...(mobile ? { top: mCy + mR + 28 } : {}) }}>
           <p className="pill-label">How I work</p>
           <h2>Fintech moves fast. So I build to learn.</h2>
           <p>
