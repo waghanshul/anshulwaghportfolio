@@ -1,6 +1,8 @@
 import { useRef } from "react";
 import { motion, useScroll, useSpring } from "motion/react";
 import { EXPERIENCE } from "../data/projects";
+import Marquee from "./motion/Marquee";
+import Dome from "./motion/Dome";
 
 // The thin line beside the roles fills in as you read down them.
 export default function Experience() {
@@ -8,9 +10,10 @@ export default function Experience() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.7", "end 0.6"] });
   const fill = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
   return (
-    <section className="experience" id="experience">
-      <header className="section-head">
-        <h2>Experience</h2>
+    <Dome className="dome-exp" id="experience">
+    <Marquee text="Experience" />
+    <section className="experience">
+      <header className="section-head section-head-sm">
         <p>Product roles in wealth, lending and payments, an AI internship, and a startup I co-founded.</p>
       </header>
 
@@ -39,5 +42,6 @@ export default function Experience() {
         </dl>
       </div>
     </section>
+    </Dome>
   );
 }

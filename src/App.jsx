@@ -4,7 +4,8 @@ import Lenis from "lenis";
 import { SiteCtx, useMedia } from "./hooks/useSite";
 import Nav from "./components/Nav";
 import Hero from "./components/Hero";
-import Statement from "./components/Statement";
+import Morph from "./components/Morph";
+import Slogan from "./components/Slogan";
 import Work from "./components/Work";
 import CaseView from "./components/CaseView";
 import Experience from "./components/Experience";
@@ -19,7 +20,7 @@ export default function App() {
   // smooth scrolling
   useEffect(() => {
     if (reduce) return;
-    const l = new Lenis({ lerp: 0.1, smoothWheel: true, syncTouch: false });
+    const l = new Lenis({ lerp: 0.085, smoothWheel: true, syncTouch: false });
     let raf;
     const loop = (t) => { l.raf(t); raf = requestAnimationFrame(loop); };
     raf = requestAnimationFrame(loop);
@@ -41,8 +42,9 @@ export default function App() {
         <Nav mobile={mobile} />
         <main>
           <Hero />
-          <Statement />
+          <Morph mobile={mobile} />
           <Work mobile={mobile} onOpen={setOpenId} />
+          <Slogan />
           <Experience />
           <Contact />
         </main>

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { useSite, scrollToId } from "../hooks/useSite";
 import { CONTACT } from "../data/projects";
+import { ArrowUp } from "lucide-react";
 
 export default function Contact() {
   const { lenis } = useSite();
@@ -46,7 +47,7 @@ export default function Contact() {
 
       <footer className="foot">
         <span>© 2026 Anshul Wagh</span>
-        <a href="#top" onClick={(e) => { e.preventDefault(); scrollToId(lenis, "top"); }}>Back to top</a>
+        <a className="to-top" href="#top" onClick={(e) => { e.preventDefault(); scrollToId(lenis, "top"); }} aria-label="Back to top"><ArrowUp size={20} /></a>
       </footer>
     </section>
   );

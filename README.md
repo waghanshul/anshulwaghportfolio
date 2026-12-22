@@ -14,5 +14,5 @@ Vercel builds the site on every push to `main` (`vercel.json` sets the Vite fram
 
 ## Credits
 - Copy and design review: [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky (CC BY 4.0)
-- Scroll text reveal adapted from Magic UI Text Reveal on [21st.dev](https://21st.dev) (MIT)
-- Fonts: Archivo and JetBrains Mono (SIL Open Font License), via Fontsource
+- Scroll motion (sliding titles, circle reveal, rising domes) inspired by edenred.com; built from scratch with Motion
+- Fonts: Jost, Archivo and JetBrains Mono (SIL Open Font License), via Fontsource

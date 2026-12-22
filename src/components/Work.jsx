@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { PROJECTS, GROUPS } from "../data/projects";
 import Explainer from "./explainer/Explainer";
+import Marquee from "./motion/Marquee";
+import Dome from "./motion/Dome";
 
 const byId = Object.fromEntries(PROJECTS.map((p) => [p.id, p]));
 
@@ -20,6 +22,8 @@ function Card({ p, onOpen, mobile, wide }) {
       aria-label={`${p.name}: see details`}
     >
       <div className="card-stage">
+        <i className="sliver sliver-l" aria-hidden="true" />
+        <i className="sliver sliver-r" aria-hidden="true" />
         <Explainer id={p.id} steps={p.steps} compact playing={!mobile && hover} initialStep={p.steps.length - 1} />
       </div>
       <div className="card-body">
@@ -37,9 +41,10 @@ function Card({ p, onOpen, mobile, wide }) {
 
 export default function Work({ mobile, onOpen }) {
   return (
-    <section className="work" id="work">
-      <header className="section-head">
-        <h2>Selected work</h2>
+    <Dome className="dome-work" id="work">
+    <Marquee text="Selected work" />
+    <section className="work">
+      <header className="section-head section-head-sm">
         <p>Nine projects. Each one opens with a short animation of how it works, then the problem, what I did and the result.</p>
       </header>
       {GROUPS.map((g) => (
@@ -54,5 +59,6 @@ export default function Work({ mobile, onOpen }) {
         </div>
       ))}
     </section>
+    </Dome>
   );
 }
