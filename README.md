@@ -1,4 +1,4 @@
-# anshulwagh.com: portfolio
+# anshulwagh.vercel.app: portfolio
 
 My PM portfolio, built with React (Vite), Motion and Lenis. Every project card opens an animated explainer of what I built.
 
